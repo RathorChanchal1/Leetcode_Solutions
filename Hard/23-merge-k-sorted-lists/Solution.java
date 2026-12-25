@@ -10,47 +10,27 @@
  */
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
-        if(lists.length==0){
-            return null;
-        }
-        if(lists.length==1){
-            return lists[0];
-        }
-
-        ListNode newHead = null;
-        for(int i=1; i<lists.length; i++){
-            if(newHead==null){
-                newHead = mergeTwoLists(lists[0],lists[i]);
-            }else{
-                newHead = mergeTwoLists(newHead,lists[i]);
-            }
-        }
-
-        return newHead;
+        // Min-heap to keep track of the smallest current nodes
+        PriorityQueue<ListNode> que = new PriorityQueue<>((a, b) -> a.val - b.val);
         
-    }
+        // Add the head of each list to the heap
+        for (ListNode node : lists) {
+            if (node != null) que.add(node);
+        }
 
-    public ListNode mergeTwoLists(ListNode l1, ListNode l2) {
-        ListNode head = new ListNode(0);
-        ListNode temp = head;
-        while(l1!=null && l2!=null){
-            if(l1.val<l2.val){
-                temp.next = l1;
-                l1= l1.next;
-            }else{
-                temp.next = l2;
-                l2 = l2.next;
+        ListNode dummy = new ListNode();
+        ListNode res = dummy;
+        
+        while (!que.isEmpty()) {
+            ListNode curr = que.poll();
+            res.next = curr;
+            res = res.next;
+            
+            // If there's a next node in the same list, add it to heap
+            if (curr.next != null) {
+                que.offer(curr.next);
             }
-            temp = temp.next;
         }
-
-        if(l1!=null){
-            temp.next = l1;
-        }
-        if(l2!=null){
-            temp.next = l2;
-        }
-
-        return head.next;
+        return dummy.next;
     }
 }
