@@ -15,7 +15,7 @@ class KthLargest {
     
     public int add(int val) {
         maxHeap.add(val);
-        while(maxHeap.size()>this.k){
+        if(maxHeap.size()>this.k){
             maxHeap.poll();
         }
         return maxHeap.peek();
